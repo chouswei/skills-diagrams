@@ -62,7 +62,7 @@ Short labels must be traceable back to the model (e.g. SysML behaviour).
 
 ### 4.4 Diagram title (for context)
 
-- **Do:** Add a Mermaid comment at the top of the block, e.g. `%% LEO Laser Comm PAT – data flow (acquisition-MCU variant)`, so the diagram is identifiable in exports and diffs.
+- **Do:** Add a Mermaid comment at the top of the block, e.g. `%% Example system – data flow (acquisition-MCU variant)`, so the diagram is identifiable in exports and diffs.
 - Optionally repeat the same in the surrounding doc (e.g. a heading or caption above the code block).
 
 ### 4.5 Subgraph order and overlap

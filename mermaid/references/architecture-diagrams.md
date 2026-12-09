@@ -30,8 +30,8 @@ Pair with: [viewport-and-layout.md](viewport-and-layout.md), [edge-label-parser-
 
 | Layer | Where in model | Use in diagram |
 |-------|----------------|----------------|
-| **Deployment** | Inside `part def LeoLaserCommPATWithAcquisitionMcu` | Host↔PDU↔PCBA↔field; optical chain; `linkPcbaTo*` to peripherals |
-| **On-board (nested)** | Inside `part def Cm5Stm32ControlPcba` | PCBA-1/2: `linkPowerToCm5`, `linkCm5ToMcuUart`, `linkMcuToQpdAdcSpi*`, `linkMcuToMems*`, `linkMcuToBeacon*` |
+| **Deployment** | Inside `part def ExampleSystemWithAcquisitionMcu` | Host↔PDU↔PCBA↔field; optical chain; `linkPcbaTo*` to peripherals |
+| **On-board (nested)** | Inside `part def ControlPcba` | PCBA-1/2: `linkPowerToCm5`, `linkCm5ToMcuUart`, `linkMcuToQpdAdcSpi*`, `linkMcuToMems*`, `linkMcuToBeacon*` |
 | **Software** | `allocate` + `SoftwareDataFlow` in deploy | Separate figure or software-allocation section — not mixed into power figure |
 
 **Do not** draw `linkMcuToQpdAdcSpi1` and `linkPcbaToQpdSpi1` as one edge without a `quartetADC` node — the model has both layers.
@@ -45,7 +45,7 @@ Pair with: [viewport-and-layout.md](viewport-and-layout.md), [edge-label-parser-
 Use `subgraph` when the model has **containment** (PCBA contains cm5/mcu/qpdModule, PDU contains pduMcu + firmware).
 
 **When to nest**
-- PCBA internal structure (`Cm5Stm32ControlPcba` contains `cm5`, `mcu`, `pcieEthController`).
+- PCBA internal structure (`ControlPcba` contains `cm5`, `mcu`, `pcieEthController`).
 - PDU internal (`patPdu` contains `pduMcu` + `PatPduFirmware`).
 - Composite field units when expanded (`qpdModule` contains `pdFrontEnd` + `adcHat`).
 - Optical chain when multiple stages share a physical module.
@@ -120,10 +120,10 @@ B5IN -->|beaconPowerOut5V| BCN
 
 | id | intent | link_count | source_file |
 |----|--------|------------|-------------|
-| ARCH-1 | power | 12 | deploy-leo-cubesat-laser-comm.sysml |
-| ARCH-2 | command | 4 | deploy-leo-cubesat-laser-comm.sysml |
-| ARCH-3 | field_io | 15 | deploy+Cm5Stm32ControlPcba |
-| ARCH-4 | optical | 5 | deploy-leo-cubesat-laser-comm.sysml |
+| ARCH-1 | power | 12 | deploy-example-system.sysml |
+| ARCH-2 | command | 4 | deploy-example-system.sysml |
+| ARCH-3 | field_io | 15 | deploy+ControlPcba |
+| ARCH-4 | optical | 5 | deploy-example-system.sysml |
 
 Populate `link_count` after `rg "connection link"` for the deployment def.
 

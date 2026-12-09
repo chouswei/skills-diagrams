@@ -81,8 +81,8 @@ sequenceDiagram
 
 | id | type | source_file |
 |----|------|-------------|
-| SM-1 | stateMachine | behaviour-leo-cubesat-laser-comm.sysml |
-| ACT-1 | activity | behaviour-leo-cubesat-laser-comm.sysml |
+| SM-1 | stateMachine | behaviour-example-system.sysml |
+| ACT-1 | activity | behaviour-example-system.sysml |
 ---
 
 ## 5. Checklist
