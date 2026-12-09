@@ -4,7 +4,7 @@ description: >-
   Use when authoring, validating, rendering or decluttering Mermaid (.mmd / fenced mermaid): flowcharts, sequence, state, class, ER, C4, charts in Markdown; mmdc validation and SVG/PNG/PDF rendering; themed SVG or ASCII export; readability and declutter passes for small or cluttered charts. Not for D2 (.d2) diagrams (d2) or SysML deployment interconnection charts (sysml-interconnection-mermaid, separate and canonical).
 metadata:
   pattern: pipeline
-  version: "2.0.0"
+  version: "2.0.2"
 ---
 # Mermaid
 
@@ -59,3 +59,6 @@ Created: <file>.mmd
 OK Validated with mermaid-cli
 ```
 Add `Rendered: <file>.svg` when rendered. Present only after a clean validation.
+
+## History
+- 2.0.2 (2026-12-09): project-specific example names in the references made generic.

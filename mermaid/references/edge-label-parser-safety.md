@@ -33,7 +33,7 @@ Pair with: [repo-mermaid-rules.md](repo-mermaid-rules.md), [viewport-and-layout.
 | Silent preview failure | `*` in label (`linkMcuToBeacon*`) | Spell without `*` or move to legend |
 | Works in `mmdc`, fails in IDE preview | Older embedded Mermaid | Apply **strictest** rules (this doc) |
 
-**Real failure (fixed in leo-cubesat ARCH-1):**
+**Real failure (fixed in an example ARCH-1):**
 
 ```text
 PDU -->|switchOutBeacon5V\n→ powerOutBeacon_5V| PCBA
