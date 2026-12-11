@@ -7,7 +7,7 @@ description: >-
   inventing equipment; Diagram owns tool skills.
 metadata:
   pattern: pipeline
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # SFILES2 / pyDEXPI → SysML topology bridge
 
@@ -23,7 +23,7 @@ If the SysML task is unclear, start at [sysml-routing](sand-workflow:sysml-routi
 | **pyDEXPI** | DEXPI / Proteus XML → Pydantic model → NetworkX MultiDiGraph; abstractions: complete / process / conceptual (`GraphAbstractor`) |
 | **SFILES 2.0** | Text flowsheet string ↔ PFD/P&ID graph (Process Intelligence Research) |
 | **GGILES** | Generalized graph↔sequence (MIT); decode to NetworkX before SysML map |
-| ChatP&ID / GraphRAG | DEXPI → KG → RAG ask (sibling; see cirp-sysml1-xmi-to-memnet ChatP&ID section) |
+| ChatP&ID / GraphRAG | DEXPI → KG → RAG ask |
 
 `.sysml` remains **structural** SSOT for the product model. pyDEXPI NetworkX is SSOT only for **P&ID graph reasoning** (query the graph, don’t dump XML) — still map into `.sysml` before claiming SoI coverage. Foreign graphs/strings are evidence to map or gap against locks.
 
@@ -33,7 +33,6 @@ If the SysML task is unclear, start at [sysml-routing](sand-workflow:sysml-routi
 3. **Abstraction level.** Prefer conceptual/process graph for SoI wiring; complete DEXPI detail stays evidence unless a lock names the tag.
 4. **No invented numbers.** No mL / λ / path / size from the graph unless the user locked a number.
 5. **Locks win.** Named project locks override graph suggestions that conflict -> **contradict** if the model does the opposite, else gap. Customer lane names stay out of this generic bridge.
-6. **MemNet.** After `.sysml` validate: delta `PRT`/`POR`/`CON`/`ITM` per sysml-memnet-patterns; do not ingest NetworkX/Neo4j as MemNet SSOT. (tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge); every other bot keeps the model on SysMLEdge, or its notes on Atelier). Crosswalk: pack ref `cirp-sysml1-xmi-to-memnet.md`.
 
 ## Review checklist (Diagram skill draft)
 When reviewing Diagram's SFILES/DEXPI skill:
@@ -47,4 +46,5 @@ When reviewing Diagram's SFILES/DEXPI skill:
 Covered / gap / contradict for topology claims; hold implement unless asked to cut `.sysml`.
 
 ## History
-- 1.0.2 (2026-12-11): only the MemNet mapping step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).
+- 1.0.3 (2026-12-11): graph-store pointers removed (mapping rule 6 and the ChatP&ID crosswalk name); topology lands in the SysML model on SysMLEdge (owner decision 2026-12-11).
+- 1.0.2 (2026-12-11): only the graph-store mapping step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).

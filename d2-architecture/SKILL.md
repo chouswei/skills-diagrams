@@ -6,7 +6,7 @@ description: >-
   sequence-only, or ERD-only.
 metadata:
   pattern: pipeline
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # D2 architecture
 
@@ -22,7 +22,7 @@ Build **stakeholder** system, network, and microservices architecture diagrams i
 
 - In-repo SysML report figures (`outputs/**/*.md`) -- use SysML interconnection Mermaid (the `sysml-interconnection-mermaid` skill, if installed) / [Diagram routing](../diagram-routing/SKILL.md)
 - Sequence-only or ERD-only -- use those D2 specialists
-- Replacing the MemNet -> Mermaid -> `mmdc` desk path
+- Replacing the placement -> Mermaid -> `mmdc` desk path
 
 ## Pipeline
 
@@ -108,3 +108,6 @@ api: API {class: svc}
 - Sequence of calls -> [D2 sequence](../d2-sequence/SKILL.md)
 - Database schema -> [D2 ERD](../d2-erd/SKILL.md)
 - Theme/sketch/export flags -> [D2 export](../d2-export/SKILL.md)
+
+## History
+- 1.0.2 (2026-12-11): graph-store mention removed (owner decision 2026-12-11).

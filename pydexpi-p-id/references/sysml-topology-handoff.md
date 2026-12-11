@@ -13,4 +13,4 @@ Topology from the P&ID / flowsheet stack (pyDEXPI, SFILES2, GGILES) is **evidenc
 
 SysML topology landing is owned by the SysML specialist (out-of-pack bridge skill `sfiles-pydexpi-sysml-bridge` when present locally). Diagram owns load/encode/draw; SysML owner edits `.sysml`.
 
-Prefer conceptual/process graph over complete DEXPI for SoI wiring. No invented mL/lambda/size. MemNet delta only **after** `.sysml` validate -- do not treat NetworkX as MemNet SSOT.
+Prefer conceptual/process graph over complete DEXPI for SoI wiring. No invented mL/lambda/size. Map into `.sysml` (SysMLEdge) -- do not treat NetworkX as model SSOT.

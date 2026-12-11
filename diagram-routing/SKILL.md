@@ -7,7 +7,7 @@ description: >-
   for general LaTeX figures.
 metadata:
   pattern: pipeline
-  version: 1.0.3
+  version: 1.0.4
 ---
 # Diagram routing
 
@@ -39,7 +39,7 @@ Neither language is SysML; both draw the textual model, which stays SSOT. Never 
 | Requirements | Mermaid `requirementDiagram` or Markdown tables | D2 tables for a slide export |
 | Parametric / package / formal SysML | stay in the SysML tool/MCP; do not fake rigor in D2/Mermaid | — |
 
-Report path: model → MemNet placement → fenced Mermaid in `outputs/**` → `mmdc`.
+Report path: model → placement (Markdown DiagramPlan) → fenced Mermaid in `outputs/**` → `mmdc`.
 
 ## Choose
 
@@ -69,3 +69,6 @@ Report path: model → MemNet placement → fenced Mermaid in `outputs/**` → `
 - Mermaid: mmdc or npx mermaid-cli
 - pyDEXPI / SFILES2 / GGILES: venv + pip
 - PIDcircuitTikZ / TikZ: TeX live + libs under pid-circuit-tikz/lib/
+
+## History
+- 1.0.4 (2026-12-11): graph-store mention in the report path removed (owner decision 2026-12-11).
