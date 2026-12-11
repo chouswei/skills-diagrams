@@ -1,7 +1,6 @@
 ---
 name: sfiles-pydexpi-sysml-bridge
 description: >-
-  Tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge): 
   Use when mapping SFILES2 or pyDEXPI/NetworkX P&ID graph topology into SysML v2
   ports, items, and connections (or reviewing Diagram's SFILES/DEXPI skill
   drafts for the SysML mapping section). Topology lands in .sysml without
@@ -12,13 +11,11 @@ metadata:
 ---
 # SFILES2 / pyDEXPI → SysML topology bridge
 
-**Audience: only for a bot that develops the tool and cannot use Atelier or SysMLEdge. Every other bot uses Atelier for memory and SysMLEdge for models. Its MemNet step is for tool developers only; every other bot lands topology in the SysML model on SysMLEdge.**
-
 ## Roles
 - **Diagram:** owns tool skills (pyDEXPI load/abstract, SFILES2 encode/decode, GGILES graph↔string, D2 P&ID demoted).
 - **SysML owner (this skill):** owns how graph topology lands in SysML v2 — parts/ports/items/connections only. Review the **SysML mapping** section of Diagram drafts; do not invent equipment or sizes.
 
-If the SysML task is unclear, start at sysml-routing (the `sysml-routing` skill, if installed).
+If the SysML task is unclear, start at [sysml-routing](sand-workflow:sysml-routing).
 
 ## Sources (evidence, not SSOT)
 | Source | What it is |
@@ -36,7 +33,7 @@ If the SysML task is unclear, start at sysml-routing (the `sysml-routing` skill,
 3. **Abstraction level.** Prefer conceptual/process graph for SoI wiring; complete DEXPI detail stays evidence unless a lock names the tag.
 4. **No invented numbers.** No mL / λ / path / size from the graph unless the user locked a number.
 5. **Locks win.** Named project locks override graph suggestions that conflict -> **contradict** if the model does the opposite, else gap. Customer lane names stay out of this generic bridge.
-6. **MemNet.** After `.sysml` validate: delta `PRT`/`POR`/`CON`/`ITM` per sysml-memnet-patterns; do not ingest NetworkX/Neo4j as MemNet SSOT. Crosswalk: pack ref `cirp-sysml1-xmi-to-memnet.md`.
+6. **MemNet.** After `.sysml` validate: delta `PRT`/`POR`/`CON`/`ITM` per sysml-memnet-patterns; do not ingest NetworkX/Neo4j as MemNet SSOT. (tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge); every other bot keeps the model on SysMLEdge, or its notes on Atelier). Crosswalk: pack ref `cirp-sysml1-xmi-to-memnet.md`.
 
 ## Review checklist (Diagram skill draft)
 When reviewing Diagram's SFILES/DEXPI skill:
@@ -50,4 +47,4 @@ When reviewing Diagram's SFILES/DEXPI skill:
 Covered / gap / contradict for topology claims; hold implement unless asked to cut `.sysml`.
 
 ## History
-- 1.0.2 (2026-12-11): marked for tool developers only, with an audience line and a description prefix (owner card t529s2479).
+- 1.0.2 (2026-12-11): only the MemNet mapping step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).
