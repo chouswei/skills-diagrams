@@ -5,7 +5,7 @@ description: >-
   catch bad defaults and redirect agents away from D2 P&ID sketches.
 metadata:
   pattern: tool-wrapper
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # D2 P&ID (anti-pattern -- do not use)
 
@@ -22,7 +22,7 @@ User rule (2026-09-10): **D2 is not a good idea for drawing P&ID.**
 
 ## When not (always)
 
-- Any P&ID / DEXPI / Proteus / smart P&ID / GraphRAG / MemNet topology task -> [pyDEXPI P&ID](../pydexpi-p-id/SKILL.md)
+- Any P&ID / DEXPI / Proteus / smart P&ID / GraphRAG topology task -> [pyDEXPI P&ID](../pydexpi-p-id/SKILL.md)
 - Flowsheet / general graph strings -> [SFILES 2.0](../sfiles2/SKILL.md) / [GGILES](../ggiles/SKILL.md)
 - Architecture posters -> out-of-pack D2 architecture skill if installed locally (not this skill)
 
@@ -35,3 +35,6 @@ User rule (2026-09-10): **D2 is not a good idea for drawing P&ID.**
 - Real P&ID -> [pyDEXPI P&ID](../pydexpi-p-id/SKILL.md) (**immediate**)
 - Strings -> [SFILES 2.0](../sfiles2/SKILL.md) / [GGILES](../ggiles/SKILL.md)
 - Routing -> [Diagram routing](../diagram-routing/SKILL.md)
+
+## History
+- 1.0.3 (2026-12-11): graph-store mention removed (owner decision 2026-12-11).

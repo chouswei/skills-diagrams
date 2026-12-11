@@ -33,7 +33,7 @@ One diagram should answer **one question**. For hardware docs (e.g. control PCBA
 
 Cross-reference with **tables** for pin names and SysML link IDs — do not put every wire on one canvas.
 
-**After split:** run placement algorithm ([mermaid-placement-by-degree.md](mermaid-placement-by-degree.md)) — MemNet graph first, then materialise to `.md`. Split gate runs **before** degree / rank assignment.
+**After split:** run placement algorithm ([mermaid-placement-by-degree.md](mermaid-placement-by-degree.md)) — `DiagramPlan` first, then materialise to `.md`. Split gate runs **before** degree / rank assignment.
 
 ---
 

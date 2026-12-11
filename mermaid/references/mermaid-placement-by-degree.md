@@ -1,10 +1,8 @@
-# Mermaid placement by degree (MemNet graph first)
+# Mermaid placement by degree (from the SysMLEdge model's connections)
 
-**Audience: only for a bot that develops the tool and cannot use Atelier or SysMLEdge. Every other bot uses Atelier for memory and SysMLEdge for models. Other bots place interconnection figures from the SysML model on SysMLEdge (or a Markdown `DiagramPlan`) and do not use the MemNet placement graph.**
+**Audience:** LLM editing **interconnection / architecture flowcharts** in `outputs/**/*.md`. **Canonical skill:** sysml-interconnection-mermaid (the `sysml-interconnection-mermaid` skill, if installed). **Do not** write fenced ` ```mermaid ` blocks until a **placement plan** exists as a Markdown `DiagramPlan`, with degree and connection data taken from the SysMLEdge model's connections.
 
-**Audience:** LLM editing **interconnection / architecture flowcharts** in `outputs/**/*.md`. **Canonical skill:** sysml-interconnection-mermaid (the `sysml-interconnection-mermaid` skill, if installed). **Do not** write fenced ` ```mermaid ` blocks until a **placement graph** exists in MemNet (or a **Markdown `DiagramPlan`** when serve is down).
-
-Pair with: [architecture-diagrams.md](architecture-diagrams.md) (model-first blocks), [viewport-and-layout.md](viewport-and-layout.md) (split figures), [edge-label-parser-safety.md](edge-label-parser-safety.md), sysml-memnet-pipeline.md (wire rows).
+Pair with: [architecture-diagrams.md](architecture-diagrams.md) (model-first blocks), [viewport-and-layout.md](viewport-and-layout.md) (split figures), [edge-label-parser-safety.md](edge-label-parser-safety.md).
 
 ---
 
@@ -13,17 +11,17 @@ Pair with: [architecture-diagrams.md](architecture-diagrams.md) (model-first blo
 | Layer | Role | Mutable when |
 |-------|------|----------------|
 | **SysML** `deploy-*.sysml` | Topology authority (`part`, `connection link*`) | Model edits |
-| **MemNet** `TSK_diagram_*` | Scope, degree, types, rank, lane, rank_span, edge order | Each diagram sync turn |
+| **Markdown `DiagramPlan`** | Scope, degree, types, rank, lane, rank_span, edge order | Each diagram sync turn |
 | **`outputs/*.md`** | Presentation — fenced Mermaid derived from graph | After `p5:review=ok` + `mmdc` |
 
-**Rule:** Steps through **p5:review** touch **MemNet only** — no `.md` edit until pre-materialise gate passes.
+**Rule:** Steps through **p5:review** touch the `DiagramPlan` only — no `.md` edit until pre-materialise gate passes.
 
 ---
 
 ## Mandatory pipeline
 
 ```text
-pin_map(TSK_model_*)
+read the model's parts and connections (SysMLEdge)
   → p0:types (typedBy histogram → intent bucket)
   → split gate (one intent family per figure)
   → p1:scope (figure_includes / figure_uses)
@@ -42,14 +40,14 @@ On **p5** failure: rewind to **p2** or **p3** on graph only — never hand-patch
 
 ## `typedBy` backfill (before p0)
 
-Current project snaps may have `@CON` + `ends` but **no `typedBy` EDG**. Before any placement task:
+Some models have connections but no connection type (`typedBy`). Before any placement task:
 
-1. `pin_map` on `:CON` (cue `kind='CON'`); leftover `query_warm` / `anchor=` named leftover. For each missing `typedBy`:
+1. Read the model's connections (SysMLEdge). For each connection with no type:
 2. Grep `connection link<Name>\s*:\s*<DefName>` in `deploy-*.sysml`.
-3. Add `:typedBy` -> `CONDEF_<DefName>` in the **same batch** as snap delta.
-4. Fallback (grep miss only): name-prefix heuristic (`linkEdgePanelAc*` → power, `link*ToGs305epPort*` → L2) as `:CLM` type=`assumption`.
+3. Record the type `CONDEF_<DefName>` in the `DiagramPlan` types and edges tables.
+4. Fallback (grep miss only): name-prefix heuristic (`linkEdgePanelAc*` → power, `link*ToGs305epPort*` → L2) as an assumption in the `DiagramPlan`.
 
-Subsequent `connection` adds **must** include `typedBy` per sysml-memnet-patterns.md.
+Subsequent `connection` adds **must** name their connection type.
 
 ---
 
@@ -59,7 +57,7 @@ Abort single-figure scope when **any** holds:
 
 | Gate | Threshold |
 |------|-----------|
-| Mixed `typedBy` intent families | >1 family in one `TSK_diagram_*` |
+| Mixed `typedBy` intent families | >1 family in one figure |
 | Node count | `|figure_includes| > 6` |
 | Hub degree | `max(degree) > 6` |
 
@@ -78,7 +76,7 @@ Abort single-figure scope when **any** holds:
 
 | Term | Definition |
 |------|------------|
-| **rank** | Integer 0..N, top-to-bottom row in `flowchart TB`. Per `PRT` in `:CLM` stat. |
+| **rank** | Integer 0..N, top-to-bottom row in `flowchart TB`. Per part, kept in the `DiagramPlan` nodes table. |
 | **lane** | Integer 1..K, left-to-right within a rank. |
 | **declare#** | Order in fenced block. **Anchor = declare# 1** always; not equal to rank order. |
 | **rank_span** | `|rank(endA) − rank(endB)|` per CON. ≤ 1 mandatory except uplinks. |
@@ -91,7 +89,7 @@ Abort single-figure scope when **any** holds:
 
 ## Degree and anchor (p2:place)
 
-**Degree:** for each `PRT` in `figure_includes`, count `figure_uses` CONs whose `ends` contain that usage.
+**Degree:** take it from the SysMLEdge model's connections: for each part in the figure scope, count the in-scope connections whose ends contain that part.
 
 **Anchor:** `argmax(degree)` within scope; tie-break by dominant `typedBy`:
 
@@ -101,7 +99,7 @@ Abort single-figure scope when **any** holds:
 | Power | `edgePanelAc220V` (source) or `relayChainPcba` (hub) |
 | Control | PCBA hub |
 
-Mark `:anchor_of` from anchor `:PRT` -> `TSK_diagram_*`.
+Record the anchor in the `DiagramPlan` meta table.
 
 ---
 
@@ -118,20 +116,17 @@ Mark `:anchor_of` from anchor `:PRT` -> `TSK_diagram_*`.
 
 **p2c:spans audit:** for each CON in `figure_uses`, compute `rank_span`. If any `> 1` (non-uplink): **do not materialise** — re-rank or split.
 
-```cypher
-CREATE (c:CLM {id: 'C_span_audit', type: 'pipe', code: 'p2c:spans ok:5 warn:0', status: 'active', recycle: 'delete_on_settle'})
-```
 
 ---
 
 ## Barycenter lanes (p2b:bary)
 
-Max **2 barycenter iterations** on MemNet only:
+Max **2 barycenter iterations** on the `DiagramPlan`:
 
 1. Fix ranks from p2.
 2. Seed lanes: anchor centred; leaves by `typedBy` then name.
 3. For each rank `R` (top→bottom, then bottom→top): `lane(node) = average(lane(neighbours in R±1))`; ties by name.
-4. Write `lane` to `:CLM` stat; set `declare#`: anchor=1, then `(rank asc, lane asc)`.
+4. Write `lane` to the `DiagramPlan` nodes table; set `declare#`: anchor=1, then `(rank asc, lane asc)`.
 5. Stop when lane order unchanged or after 2 sweeps.
 
 **Star leaf tie-break:** order rank-0 leaves to match hub port order in `ends` (P1..P4).
@@ -150,13 +145,13 @@ p3:edges = (hub spokes, leaf lane left→right) → (power chains, rank asc) →
 - Declare **mate edge** (HDMI) **after all spokes**, even though it is same-rank (chord).
 - Never interleave chord between spokes.
 
-Store ordered `CON_*` list on `TSK_diagram_*` as `:CLM` pipe `p3:edges:…`.
+Store the ordered connection list in the `DiagramPlan` edges table.
 
 ---
 
 ## Materialise (p4:materialise)
 
-From `pin_map(TSK_diagram_<figureId>)`:
+From the `DiagramPlan` of `<figureId>`:
 
 1. `%% <figureId>` + `init` + `flowchart TB`.
 2. Optional `subgraph` per [architecture-diagrams.md](architecture-diagrams.md) §3.
@@ -181,32 +176,9 @@ From `pin_map(TSK_diagram_<figureId>)`:
 
 ---
 
-## MemNet wire (serve up)
+## Markdown `DiagramPlan`
 
-See sysml-memnet-pipeline.md section Diagram placement task. Agent I/O is openCypher-shaped (not pipe `@TAG`).
-
-**Task:**
-
-```cypher
-CREATE (t:TSK {id: 'TSK_diagram_vfdl2-edgeside-panel-eth', goal: 'panel L2 graph', phase: 'pipe', status: 'in_progress', recycle: 'delete_on_settle'})
-CREATE (t)-[:CHILDOF {id: 'NEW', note: 'diagram', recycle: 'delete_on_settle'}]->(:TSK {id: 'TSK_model_vfdl2'})
-CREATE (t)-[:DOCUMENTS {id: 'NEW', note: '04-interconnection.md', recycle: 'delete_on_settle'}]->(:SEC {id: 'SEC_S04'})
-```
-
-**Placement stat per node:**
-
-```cypher
-CREATE (c:CLM {id: 'C_place_gs305EP', type: 'stat', code: 'PRT_gs305EP deg4 rank1 lane1 declare1', status: 'active', recycle: 'delete_on_settle'})
-CREATE (:TSK {id: 'TSK_diagram_vfdl2-edgeside-panel-eth'})-[:OWNS {id: 'NEW', recycle: 'delete_on_settle'}]->(c)
-```
-
-**Pipe codes:** `p0:types` · `p1:scope` · `p2:place` · `p2b:bary` · `p2c:spans` · `p3:edges` · `p4:materialise` · `p5:review` · `p6:settle`
-
----
-
-## Serve down — Markdown `DiagramPlan`
-
-When MemNet is unavailable: keep the same fields in plain Markdown tables between iterations. **Backfill MemNet** when serve returns before p4. Do not use TOON/TRON.
+Keep the placement fields in plain Markdown tables between iterations. Do not use TOON/TRON.
 
 **Canonical example — VFDL2 `vfdl2-edgeside-panel-eth`:**
 
@@ -261,8 +233,8 @@ When MemNet is unavailable: keep the same fields in plain Markdown tables betwee
 
 | Bad | Good |
 |-----|------|
-| Edit `.md` before MemNet graph | Build `TSK_diagram_*` first |
-| Re-grep deploy to count edges when warm `@CON` exists | Traverse `figure_uses` / `connects` |
+| Edit `.md` before the placement plan | Build the `DiagramPlan` first |
+| Guess degrees from the drawing | Count the SysMLEdge model's in-scope connections |
 | Add Mermaid nodes not in `figure_includes` | Split figure or fix scope |
 | Hand-patch crossing in `.md` | Rewind p2/p3 on graph |
 | Mate at rank 2 in star topology | Mates at leaf rank 0 |
@@ -273,11 +245,11 @@ When MemNet is unavailable: keep the same fields in plain Markdown tables betwee
 ## Checklist
 
 - [ ] `typedBy` backfill done (or assumptions recorded)
-- [ ] `TSK_diagram_*` with `figure_includes` / `figure_uses`
+- [ ] `DiagramPlan` with the figure's parts and connections
 - [ ] Split gate passed (one intent family)
 - [ ] Anchor + degree table on graph
 - [ ] `p2c:spans` clean
 - [ ] `p3:edges` spokes → chains → chords
 - [ ] `p5:review=ok`
 - [ ] `mmdc -i <section>.md` pass
-- [ ] `p6:settle` + method `:CLM` on `:SEC`
+- [ ] `p6:settle`: `DiagramPlan` kept beside the figure
