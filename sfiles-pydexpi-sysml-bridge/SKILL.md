@@ -1,15 +1,18 @@
 ---
 name: sfiles-pydexpi-sysml-bridge
 description: >-
+  Tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge): 
   Use when mapping SFILES2 or pyDEXPI/NetworkX P&ID graph topology into SysML v2
   ports, items, and connections (or reviewing Diagram's SFILES/DEXPI skill
   drafts for the SysML mapping section). Topology lands in .sysml without
   inventing equipment; Diagram owns tool skills.
 metadata:
   pattern: pipeline
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # SFILES2 / pyDEXPI → SysML topology bridge
+
+**Audience: only for a bot that develops the tool and cannot use Atelier or SysMLEdge. Every other bot uses Atelier for memory and SysMLEdge for models. Its MemNet step is for tool developers only; every other bot lands topology in the SysML model on SysMLEdge.**
 
 ## Roles
 - **Diagram:** owns tool skills (pyDEXPI load/abstract, SFILES2 encode/decode, GGILES graph↔string, D2 P&ID demoted).
@@ -45,3 +48,6 @@ When reviewing Diagram's SFILES/DEXPI skill:
 
 ## Output shape
 Covered / gap / contradict for topology claims; hold implement unless asked to cut `.sysml`.
+
+## History
+- 1.0.2 (2026-12-11): marked for tool developers only, with an audience line and a description prefix (owner card t529s2479).

@@ -1,5 +1,7 @@
 # Mermaid placement by degree (MemNet graph first)
 
+**Audience: only for a bot that develops the tool and cannot use Atelier or SysMLEdge. Every other bot uses Atelier for memory and SysMLEdge for models. Other bots place interconnection figures from the SysML model on SysMLEdge (or a Markdown `DiagramPlan`) and do not use the MemNet placement graph.**
+
 **Audience:** LLM editing **interconnection / architecture flowcharts** in `outputs/**/*.md`. **Canonical skill:** sysml-interconnection-mermaid (the `sysml-interconnection-mermaid` skill, if installed). **Do not** write fenced ` ```mermaid ` blocks until a **placement graph** exists in MemNet (or a **Markdown `DiagramPlan`** when serve is down).
 
 Pair with: [architecture-diagrams.md](architecture-diagrams.md) (model-first blocks), [viewport-and-layout.md](viewport-and-layout.md) (split figures), [edge-label-parser-safety.md](edge-label-parser-safety.md), sysml-memnet-pipeline.md (wire rows).

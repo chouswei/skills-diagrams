@@ -1,14 +1,17 @@
 ---
 name: pydexpi-p-id
 description: >-
+  Tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge): 
   Use for real P&ID via pyDEXPI (DEXPI/Proteus -> NetworkX -> MemNet/GraphRAG).
   Never use D2 for P&ID (rule in diagram-routing). AGPL-3.0 -- flag before
   proprietary redistribute. Pair with SFILES2/GGILES for graph<->string.
 metadata:
   pattern: pipeline
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # pyDEXPI P&ID (primary)
+
+**Audience: only for a bot that develops the tool and cannot use Atelier or SysMLEdge. Every other bot uses Atelier for memory and SysMLEdge for models. A bot that can use Atelier and SysMLEdge keeps the graph in its SysML model on SysMLEdge instead of a MemNet pin map.**
 
 Real P&ID path: **DEXPI -> pyDEXPI -> NetworkX** (then MemNet / GraphRAG / optional SFILES or GGILES strings). **Never** draw P&ID in D2 (rule in [diagram-routing](../diagram-routing/SKILL.md)).
 
@@ -106,3 +109,6 @@ SysML topology landing is owned by the SysML specialist (out-of-pack bridge skil
 ## Refs
 
 - [STACK.md](references/STACK.md)
+
+## History
+- 1.0.3 (2026-12-11): marked for tool developers only, with an audience line and a description prefix (owner card t529s2479).
