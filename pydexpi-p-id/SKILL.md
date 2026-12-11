@@ -6,7 +6,7 @@ description: >-
   proprietary redistribute. Pair with SFILES2/GGILES for graph<->string.
 metadata:
   pattern: pipeline
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # pyDEXPI P&ID (primary)
 
@@ -20,7 +20,7 @@ ChatP&ID (AIChE e70540) uses this stack for GraphRAG.
 
 **AGPL-3.0** (copyleft). OK for in-house / open collaboration.
 
-**Before any proprietary or closed-source redistribute** (or AGPL-incompatible bundling): stop and flag the user / CEO -- commercial/custom licence may be needed from the pyDEXPI authors (contact listed in the upstream repo licence). Do not silently ship pyDEXPI inside a closed product.
+**Before any proprietary or closed-source redistribute** (or AGPL-incompatible bundling): stop and flag the user / CEO -- commercial/custom licence may be needed from PI Research (`a.schweidtmann@tudelft.nl`). Do not silently ship pyDEXPI inside a closed product.
 
 SFILES2 and GGILES are **MIT** and do not inherit this gate; pyDEXPI-derived code/binaries do.
 
@@ -28,7 +28,7 @@ SFILES2 and GGILES are **MIT** and do not inherit this gate; pyDEXPI-derived cod
 
 - Smart P&ID / Proteus `.xml` / DEXPI model / plant topology graph
 - Once DEXPI data exists (first consumer for plant topology)
-- Bounded MemNet pin maps from P&ID topology
+- Bounded MemNet pin maps from P&ID topology (tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge); every other bot keeps the model on SysMLEdge, or its notes on Atelier)
 - Optional DEXPI SVG export (`DrawDiagram`) when graphics exist in the model
 
 ## When not
@@ -65,7 +65,7 @@ conceptual = GraphAbstractor.build_conceptual_graph(plant)
 
 Optional SVG (when DEXPI graphics present): `DrawDiagram` / `DrawRepresentationGroup` from pyDEXPI SVG loader -- not hand-rolled D2 cards.
 
-Agent path: export a **bounded** graph slice to MemNet (equipment + piping edges + instruments) -- pin_map, never whole-file paste. Report node/edge counts; ground answers in graph ids.
+Agent path: export a **bounded** graph slice to MemNet (equipment + piping edges + instruments) -- pin_map, never whole-file paste. Report node/edge counts; ground answers in graph ids. (tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge); every other bot keeps the model on SysMLEdge, or its notes on Atelier).
 
 Downstream strings:
 
@@ -106,3 +106,6 @@ SysML topology landing is owned by the SysML specialist (out-of-pack bridge skil
 ## Refs
 
 - [STACK.md](references/STACK.md)
+
+## History
+- 1.0.3 (2026-12-11): only the MemNet pin_map export step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).

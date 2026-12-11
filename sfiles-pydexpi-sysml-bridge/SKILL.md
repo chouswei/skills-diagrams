@@ -7,7 +7,7 @@ description: >-
   inventing equipment; Diagram owns tool skills.
 metadata:
   pattern: pipeline
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # SFILES2 / pyDEXPI → SysML topology bridge
 
@@ -15,7 +15,7 @@ metadata:
 - **Diagram:** owns tool skills (pyDEXPI load/abstract, SFILES2 encode/decode, GGILES graph↔string, D2 P&ID demoted).
 - **SysML owner (this skill):** owns how graph topology lands in SysML v2 — parts/ports/items/connections only. Review the **SysML mapping** section of Diagram drafts; do not invent equipment or sizes.
 
-If the SysML task is unclear, start at sysml-routing (the `sysml-routing` skill, if installed).
+If the SysML task is unclear, start at [sysml-routing](sand-workflow:sysml-routing).
 
 ## Sources (evidence, not SSOT)
 | Source | What it is |
@@ -33,7 +33,7 @@ If the SysML task is unclear, start at sysml-routing (the `sysml-routing` skill,
 3. **Abstraction level.** Prefer conceptual/process graph for SoI wiring; complete DEXPI detail stays evidence unless a lock names the tag.
 4. **No invented numbers.** No mL / λ / path / size from the graph unless the user locked a number.
 5. **Locks win.** Named project locks override graph suggestions that conflict -> **contradict** if the model does the opposite, else gap. Customer lane names stay out of this generic bridge.
-6. **MemNet.** After `.sysml` validate: delta `PRT`/`POR`/`CON`/`ITM` per sysml-memnet-patterns; do not ingest NetworkX/Neo4j as MemNet SSOT. Crosswalk: pack ref `cirp-sysml1-xmi-to-memnet.md`.
+6. **MemNet.** After `.sysml` validate: delta `PRT`/`POR`/`CON`/`ITM` per sysml-memnet-patterns; do not ingest NetworkX/Neo4j as MemNet SSOT. (tool developers only (a bot that develops the tool and cannot use Atelier or SysMLEdge); every other bot keeps the model on SysMLEdge, or its notes on Atelier). Crosswalk: pack ref `cirp-sysml1-xmi-to-memnet.md`.
 
 ## Review checklist (Diagram skill draft)
 When reviewing Diagram's SFILES/DEXPI skill:
@@ -45,3 +45,6 @@ When reviewing Diagram's SFILES/DEXPI skill:
 
 ## Output shape
 Covered / gap / contradict for topology claims; hold implement unless asked to cut `.sysml`.
+
+## History
+- 1.0.2 (2026-12-11): only the MemNet mapping step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).
