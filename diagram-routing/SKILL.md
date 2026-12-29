@@ -7,7 +7,7 @@ description: >-
   for general LaTeX figures.
 metadata:
   pattern: pipeline
-  version: 1.0.4
+  version: 1.0.5
 ---
 # Diagram routing
 
@@ -29,7 +29,7 @@ Pick one path, then open that skill. Do not invent a third text-to-diagram langu
 
 ## SysML views (Mermaid vs D2)
 
-Neither language is SysML; both draw the textual model, which stays SSOT. Never invent `part` / `connection link*` in either.
+Neither language is SysML; both draw the textual model, which stays SSOT. Never invent `part` / `connection link*`, parts or instrument tags in either.
 
 | View | Primary (report) | Alternate |
 |------|------------------|-----------|
@@ -56,13 +56,6 @@ Report path: model → placement (Markdown DiagramPlan) → fenced Mermaid in `o
 | Architecture SVG | d2-architecture |
 | SysML from P and ID graph | sfiles-pydexpi-sysml-bridge |
 
-## Defaults
-
-1. SysML / report → Mermaid.
-2. Architecture poster → D2 (never P and ID).
-3. P and ID topology → pyDEXPI; LaTeX ISO drawing → PIDcircuitTikZ; strings → SFILES2/GGILES; never D2 for P and ID.
-4. Never invent parts / instrument tags.
-
 ## CLI / install
 
 - D2 on PATH — architecture only
@@ -71,4 +64,5 @@ Report path: model → placement (Markdown DiagramPlan) → fenced Mermaid in `o
 - PIDcircuitTikZ / TikZ: TeX live + libs under pid-circuit-tikz/lib/
 
 ## History
+- 1.0.5: method-only pass: Defaults section removed as a repeat of Project policy and Choose; its never-invent line (parts, instrument tags) moved into SysML views (owner card t602s2864).
 - 1.0.4 (2026-12-11): graph-store mention in the report path removed (owner decision 2026-12-11).

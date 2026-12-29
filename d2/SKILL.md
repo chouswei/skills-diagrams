@@ -5,23 +5,13 @@ description: >-
   architecture, sequence, ERD, and export. P&ID is never D2; it goes to pyDEXPI. In-repo SysML stays Mermaid.
 metadata:
   pattern: pipeline
-  version: 1.0.2
+  version: 1.0.3
 ---
 # D2 diagrams (cluster entry)
 
 Author and validate D2 here; open specialists when the goal matches. Docs: https://d2lang.com/
 
-| Goal | Skill |
-|------|--------|
-| Create / edit / fix general `.d2`; pick specialist | **This skill** |
-| Stakeholder system / network architecture SVG | [D2 architecture](../d2-architecture/SKILL.md) |
-| Real P&ID / DEXPI / process graph | **Not D2** — [pyDEXPI P&ID](../pydexpi-p-id/SKILL.md) |
-| Any P&ID in D2 (even on request) | **Refuse** and redirect to pyDEXPI; strings to sfiles2 / ggiles (user rule 2026-09-10: D2 is not for P&ID) |
-| Sequence diagrams | [D2 sequence](../d2-sequence/SKILL.md) |
-| ERD / `sql_table` | [D2 ERD](../d2-erd/SKILL.md) |
-| Themes, sketch, layouts, CLI export | [D2 export](../d2-export/SKILL.md) |
-| SysML in-repo / report figures | Mermaid — [Diagram routing](../diagram-routing/SKILL.md) |
-| Unclear format | [Diagram routing](../diagram-routing/SKILL.md) |
+Pick the D2 specialist, or refuse P&ID and redirect to pyDEXPI: follow [Diagram routing](../diagram-routing/SKILL.md). The specialists are d2-architecture, d2-sequence, d2-erd and d2-export.
 
 Shared refs:
 
@@ -50,9 +40,16 @@ Shared refs:
 - Sequence: no `style` on connections
 - Prefer ASCII-safe short edge labels
 
+## Done
+
+The `.d2` renders without error, the viewBox width is under 1400, and the gotchas above are clear.
+
 ## Install (if missing)
 
 ```bash
 go install github.com/d2lang/d2@latest
 d2 version
 ```
+
+## History
+- 1.0.3: method-only pass: routing table replaced by a pointer to diagram-routing; Done section added (owner card t602s2864).

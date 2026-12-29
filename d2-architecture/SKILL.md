@@ -6,7 +6,7 @@ description: >-
   sequence-only, or ERD-only.
 metadata:
   pattern: pipeline
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 # D2 architecture
 
@@ -38,46 +38,11 @@ rg -o 'viewBox="0 0 ([0-9]+)' -r '$1' architecture.svg
 ```
 
 5. If width >=1400, apply width tactics below and re-render.
+6. Before handing over, run layout-review on the SVG and fix what it lists.
 
 ## Patterns
 
-**Titled container + transparent markdown child** (rounded box + bullet list without width explosion):
-
-```d2
-direction: down
-classes: {
-  backend: { style: { fill: "#fff3e0"; stroke: "#e65100"; border-radius: 10 } }
-}
-services: Backend {
-  class: backend
-  details: |md
-- API Gateway
-- Auth
-- Workers
-| {
-    style.fill: transparent
-    style.stroke: transparent
-  }
-}
-```
-
-**Icons** (https://icons.terrastruct.com):
-
-```d2
-api: API {
-  icon: https://icons.terrastruct.com/essentials%2F112-server.svg
-}
-```
-
-**Classes + globs** for consistent look:
-
-```d2
-classes: {
-  svc: { style: { border-radius: 8; shadow: true } }
-}
-*.style.font-size: 14
-api: API {class: svc}
-```
+- Titled containers with a transparent markdown child, icons, and classes with globs: [D2 patterns](../d2/references/D2_PATTERNS.md) and [D2 language reference](../d2/references/D2_LANGUAGE_REFERENCE.md) (globs).
 
 ## Width tactics (mandatory for architecture)
 
@@ -102,6 +67,10 @@ api: API {class: svc}
 - Inventing infra / `link*` the model does not have
 - Putting D2 where a report Mermaid fence is required
 
+## Done
+
+The SVG renders, its viewBox width is under 1400, the anti-patterns are clear, and layout-review passes.
+
 ## Hand off
 
 - In-repo SysML interconnection -> SysML interconnection Mermaid (the `sysml-interconnection-mermaid` skill, if installed)
@@ -110,4 +79,5 @@ api: API {class: svc}
 - Theme/sketch/export flags -> [D2 export](../d2-export/SKILL.md)
 
 ## History
+- 1.0.3: method-only pass: Patterns code samples replaced by pointers to the shared D2 references, which already hold them; layout-review pointer and Done section added (owner card t602s2864).
 - 1.0.2 (2026-12-11): graph-store mention removed (owner decision 2026-12-11).

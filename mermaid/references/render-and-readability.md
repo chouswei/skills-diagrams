@@ -1,6 +1,6 @@
 # Render, themed export and readability
 
-Long-form notes behind the Render with mmdc, Themed or ASCII export and Readability pass sections in [SKILL.md](../SKILL.md). The long mmdc option table is in `references/mmdc-commands.md`.
+Long-form notes behind the Render or export and Readability pass sections in [SKILL.md](../SKILL.md). The long mmdc option table is in `references/mmdc-commands.md`.
 
 ## Validate and render with mmdc
 

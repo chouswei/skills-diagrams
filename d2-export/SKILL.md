@@ -6,7 +6,7 @@ description: >-
   diagram content from scratch.
 metadata:
   pattern: tool-wrapper
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # D2 export
 
@@ -20,46 +20,21 @@ User asks to beautify, change theme, sketch mode, pick layout engine, export PNG
 
 `d2` on `PATH`.
 
-## Commands
+## Commands, themes and layouts
 
-```bash
-# ensure d2 is on PATH
-d2 --pad=40 in.d2 out.svg
-d2 --pad=40 in.d2 out.png
-d2 --theme=3 --pad=40 in.d2 out.svg
-d2 --theme=0 --dark-theme=200 --pad=40 in.d2 out.svg
-d2 --sketch --pad=40 in.d2 out.svg
-d2 --layout=elk --pad=40 in.d2 out.svg
-d2 --layout=tala --pad=40 in.d2 out.svg
-d2 --watch --pad=40 in.d2 out.svg
-d2 --animate-interval=1200 --pad=40 in.d2 out.svg
-d2 themes
-d2 layout
-```
+- Command list, theme picks and layout picks: [references/commands.md](references/commands.md).
 
-Always verify SVG width after render:
+## Steps
 
-```bash
-rg -o 'viewBox="0 0 ([0-9]+)' -r '$1' out.svg
-```
+1. Confirm the request is export or restyle only; content changes go back to [D2 diagrams](../d2/SKILL.md) or the matching specialist.
+2. Pick the theme and layout engine for the context ([references/commands.md](references/commands.md)).
+3. Render with `--pad=40` unless asked otherwise.
+4. Check the SVG width after every render, including after a theme or layout change.
+5. Look at the image: labels readable, nothing clipped.
 
-## Theme picks
+## Done
 
-| Context | Theme id |
-|---------|----------|
-| Clean light docs | `0` Neutral Default, `3` Flagship Terrastruct |
-| Soft color | `6` Grape Soda, `100` Vanilla Nitro Cola |
-| Terminal aesthetic | `300` / `301` |
-| Always dark | `200` Dark Mauve as `--theme` |
-| Adaptive dark | `--dark-theme=200` with a light `--theme` |
-
-## Layout picks
-
-| Need | `--layout` |
-|------|------------|
-| Fast hierarchy | `dagre` (default) |
-| Complex / FK row edges | `elk` |
-| Software architecture routing | `tala` |
+The exported file renders without error, the width check passes, and the image has been looked at.
 
 ## Defaults
 
@@ -70,3 +45,6 @@ rg -o 'viewBox="0 0 ([0-9]+)' -r '$1' out.svg
 
 - Re-authoring architecture content here -- use [D2 architecture](../d2-architecture/SKILL.md)
 - Skipping width check after theme/layout changes (layout can change width)
+
+## History
+- 1.0.2: method-only pass: command, theme and layout tables moved to references/commands.md; steps and Done added (owner card t602s2864).

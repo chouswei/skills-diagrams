@@ -3,6 +3,8 @@ name: pid-circuit-tikz
 description: >-
   Use when drawing ISO 14617 P and ID symbols in LaTeX with PIDcircuitTikZ (TikZ
   circuits.pid). Prefer pyDEXPI for topology SSOT; never D2 for P and ID. MIT.
+metadata:
+  version: "1.0.0"
 ---
 # PIDcircuitTikZ
 
@@ -34,45 +36,9 @@ Prefer **DEXPI graph** for reasoning; use this when the user wants a **TeX/PDF s
 - Machine-readable plant graph → pyDEXPI first
 - Architecture posters → D2; SysML report → Mermaid
 
-## Install
+## Install, example and coverage
 
-Copy next to the main `.tex` (or into `$TEXMFHOME/tex/latex/PIDcircuitTikz/`):
-
-- `tikzlibrarycircuits.pid.code.tex`
-- `tikzlibrarycircuits.pid.ISO14617.code.tex`
-- `pgflibraryshapes.gates.pid.code.tex`
-- `pgflibraryshapes.gates.pid.ISO14617.code.tex`
-
-Vendored with this skill: `lib/` (same four files).
-
-## Minimal example
-
-```latex
-\documentclass{article}
-\usepackage{tikz}
-\usetikzlibrary{circuits}
-\usetikzlibrary{circuits.pid.ISO14617}
-\usetikzlibrary{positioning,calc}
-
-\begin{document}
-\begin{tikzpicture}[
-  circuit pid ISO14617,
-  every info/.style={font=\tiny}
-]
-  \draw (0,0)
-    to [pump={name=P1,info=$P_1$}] (2,0)
-    to [valve={name=V1,info'=$V_1$}] (4,0)
-    to [tank={name=T1}] (5,0);
-  \node[turning actuator, at={V1.center}{1}]{};
-\end{tikzpicture}
-\end{document}
-```
-
-Style: `circuit pid ISO14617`. Path: `\draw ... to [pump=...] ...;`. Attach actuators with `\node[turning actuator, at={V1.center}{1}]{};`.
-
-## Coverage
-
-ISO 14617 parts 1–15 (connections, actuators, measurement, valves, pumps, heat, separation, …). Catalog: upstream `example.tex` / `PIDcircuitTikZ.pdf`. Missing symbol → extend library; do not fake with D2 boxes.
+- Library files, a minimal example and symbol coverage: [references/usage.md](references/usage.md).
 
 ## Hard rules
 
@@ -88,6 +54,17 @@ ISO 14617 parts 1–15 (connections, actuators, measurement, valves, pumps, heat
 pdflatex -interaction=nonstopmode figure.tex
 ```
 
+## Steps
+
+1. Take the topology from the locks or the pyDEXPI graph; invent no equipment, tags or setpoints.
+2. Copy the library files next to the `.tex` and write the figure from the example ([references/usage.md](references/usage.md)), naming components so instruments and actuators can attach.
+3. Compile with `pdflatex`; if it is missing, deliver the `.tex` and the library file list.
+4. Check the compiled figure: standard ISO 14617 glyphs, labels readable, nothing clipped, and every tag from the source.
+
+## Done
+
+The figure compiles (or the `.tex` and library list are delivered), and the checks in step 4 and the hard rules pass.
+
 ## Hand off
 
 - Routing → [Diagram routing](../diagram-routing/SKILL.md)
@@ -99,3 +76,6 @@ pdflatex -interaction=nonstopmode figure.tex
 
 - `lib/` (vendored PIDcircuitTikZ libraries)
 - `references/STACK.md`
+
+## History
+- 1.0.0: first versioned release; install, minimal example and coverage moved to references/usage.md; steps and Done added (owner card t602s2864).
