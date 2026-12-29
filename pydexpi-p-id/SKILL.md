@@ -6,7 +6,7 @@ description: >-
   proprietary redistribute. Pair with SFILES2/GGILES for graph<->string.
 metadata:
   pattern: pipeline
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 # pyDEXPI P&ID (primary)
 
@@ -71,28 +71,19 @@ Downstream strings:
 - Process flowsheet vocabulary -> [SFILES 2.0](../sfiles2/SKILL.md)
 - Custom typed graphs -> [GGILES](../ggiles/SKILL.md)
 
-## Features checklist (deepen)
+## Features and related projects
 
-| Capability | Module / note |
-|------------|----------------|
-| Pydantic DEXPI classes | `pydexpi.dexpi_classes` |
-| Proteus XML load | `ProteusSerializer` (drawing info often not fully parsed) |
-| JSON / pickle serialize | `JsonSerializer` / `PickleSerializer` |
-| Full / process / conceptual graphs | `GraphLoader` + `GraphAbstractor` |
-| SVG export | `SvgRenderer`, `DrawDiagram`, ... |
-| Synthetic P&ID | upstream generative helpers (only if asked) |
-
-## Related
-
-- DEXPI2graphML (TUDoAD) -- alternate GraphML export
-- ChatP&ID -- GraphRAG on DEXPI graphs
-- LLM-CodeGen-Image -- examples only, not runtime
+- Capability list and related projects: [references/STACK.md](references/STACK.md).
 
 ## SysML mapping (handoff)
 
 See shared mapping: [sysml-topology-handoff.md](references/sysml-topology-handoff.md).
 
 SysML topology landing is owned by the SysML specialist (out-of-pack bridge skill `sfiles-pydexpi-sysml-bridge` when present locally). Diagram owns load/encode/draw; SysML owner edits `.sysml`.
+
+## Done
+
+The DEXPI model is loaded and parsed to a graph, answers are grounded in a bounded graph slice with node and edge counts, the hard rules hold, and the AGPL gate was checked before any redistribute.
 
 ## Hand off
 
@@ -107,5 +98,6 @@ SysML topology landing is owned by the SysML specialist (out-of-pack bridge skil
 - [STACK.md](references/STACK.md)
 
 ## History
+- 1.0.5: method-only pass: features checklist and related projects moved to references/STACK.md; Done section added (owner card t602s2864).
 - 1.0.4 (2026-12-11): graph-store steps removed (the pin_map export, the bounded pin maps item and the mentions in the description and path line); the graph is read directly and models go on SysMLEdge (owner decision 2026-12-11).
 - 1.0.3 (2026-12-11): only the graph-store pin_map export step is marked tool developers only; other bots pointed to SysMLEdge or Atelier (owner card t529s2479).

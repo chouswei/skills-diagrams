@@ -4,6 +4,8 @@ description: >-
   Use when authoring LaTeX TikZ figures (paths, nodes, Overleaf). Not for SysML
   Mermaid, D2 architecture posters, or DEXPI graph SSOT. For ISO 14617 P and ID
   symbols use pid-circuit-tikz.
+metadata:
+  version: "1.0.0"
 ---
 # TikZ (LaTeX graphics)
 
@@ -31,36 +33,22 @@ Docs: https://www.overleaf.com/learn/latex/TikZ_package
 4. Prefer named `\node` + `positioning` when the figure will grow.
 5. Compile with pdflatex/lualatex when available; else deliver `.tex` + deps.
 
-## Minimal skeleton
+## Steps
 
-```latex
-\documentclass{article}
-\usepackage{tikz}
-\usetikzlibrary{positioning}
-\begin{document}
-\begin{tikzpicture}[
-  box/.style={draw, thick, minimum width=2cm}
-]
-  \node[box] (a) {A};
-  \node[box, right=of a] (b) {B};
-  \draw[->] (a) -- (b);
-\end{tikzpicture}
-\end{document}
-```
+1. List the nodes, connections and labels from the source; invent none.
+2. Write the `.tex` figure, starting from the skeleton and vocabulary in [references/vocabulary.md](references/vocabulary.md), and follow the hard rules.
+3. Compile with pdflatex or lualatex when available; otherwise deliver `.tex` plus its dependencies.
+4. Check the compiled figure: it compiles cleanly, labels clear lines and nodes, nothing is clipped, and every tag comes from the source.
 
-## Core vocabulary
+## Done
 
-| Need | Pattern |
-|------|---------|
-| Line | `\draw (x,y) -- (u,v);` |
-| Curve | `\draw (a) .. controls (c1) and (c2) .. (b);` |
-| Circle | `\filldraw[black] (0,0) circle (2pt);` |
-| Rectangle | `\draw (0,0) rectangle (3,2);` |
-| Relative place | `positioning` library + `[above=of name]` |
-| Arrow | `\draw[->] (a.east) -- (b.west);` |
+The figure compiles (or the `.tex` and dependencies are delivered), and the checks in step 4 pass.
 
 ## Hand off
 
 - Routing → [Diagram routing](../diagram-routing/SKILL.md)
 - ISO P and ID → [PIDcircuitTikZ](../pid-circuit-tikz/SKILL.md)
 - DEXPI graph → [pyDEXPI P and ID](../pydexpi-p-id/SKILL.md)
+
+## History
+- 1.0.0: first versioned release; minimal skeleton and core vocabulary moved to references/vocabulary.md; steps, a figure check and Done added (owner card t602s2864).

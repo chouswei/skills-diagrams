@@ -36,3 +36,19 @@ Confirm imports before claiming installed.
 
 Graph/SFILES/GGILES -> ports/items/connections via the SysML specialist (out-of-pack bridge skill `sfiles-pydexpi-sysml-bridge` when present locally). No invent equipment; `.sysml` SSOT. Mapping table: `pydexpi-p-id/references/sysml-topology-handoff.md`.
 
+## Features checklist (deepen)
+
+| Capability | Module / note |
+|------------|----------------|
+| Pydantic DEXPI classes | `pydexpi.dexpi_classes` |
+| Proteus XML load | `ProteusSerializer` (drawing info often not fully parsed) |
+| JSON / pickle serialize | `JsonSerializer` / `PickleSerializer` |
+| Full / process / conceptual graphs | `GraphLoader` + `GraphAbstractor` |
+| SVG export | `SvgRenderer`, `DrawDiagram`, ... |
+| Synthetic P&ID | upstream generative helpers (only if asked) |
+
+## Related
+
+- DEXPI2graphML (TUDoAD) -- alternate GraphML export
+- ChatP&ID -- GraphRAG on DEXPI graphs
+- LLM-CodeGen-Image -- examples only, not runtime
